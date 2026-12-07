@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# Open Buildings -> observed building heights, India
+# Copy this file to config.yaml and edit the paths. Every stage reads it.
+# ---------------------------------------------------------------------------
+
+# Where the pipeline keeps everything it writes (needs ~1/3 of the raw CSV size
+# free, plus space for height rasters). Use a fast local disk, not a synced folder.
+work_dir: D:/obh_work
+
+# Folder holding the Open Buildings v3 CSVs from Drive (e.g. 3a1_buildings.csv).
+# Files can be deleted after stage 1 marks them done.
+raw_csv_dir: D:/open_buildings_v3_csv
+
+# ---- Stage 1: ingest -------------------------------------------------------
+ingest:
+  min_confidence: 0.70        # v3 ships >=0.65. 0.70 drops most false positives.
+  bbox: [68.0, 6.0, 97.5, 37.5]   # lon_min, lat_min, lon_max, lat_max (India envelope)
+  # Polygon used to keep only buildings inside India (GeoJSON/GPKG/SHP, any CRS).
+  # STRONGLY recommended: the S2 tiles also cover Nepal, Bangladesh, Pakistan,
+  # Bhutan, Myanmar, China and Sri Lanka. Use the Survey-of-India-aligned outline.
+  country_boundary: null
+  csv_block_mb: 64            # read size per batch; lower if RAM is tight
+
+# ---- Grid used to tile the work ------------------------------------------
+grid:
+  tile_deg: 0.25              # ~27 km tiles; one height raster per tile
+  buffer_deg: 0.002           # raster overlap so edge buildings are fully covered
+
+# ---- Stage 2: Earth Engine height rasters ---------------------------------
+earth_engine:
+  project: your-gcp-project-id          # Cloud project registered for Earth Engine
+  collection: GOOGLE/Research/open-buildings-temporal/v1
+  height_band: building_height
+  presence_band: building_presence
+  year: 2023                  # latest year in the 2.5D Temporal release
+  presence_threshold: 0.5     # pixels below this are treated as "no building"
+  export_scale_m: 4           # dataset effective resolution
+  mode: drive                 # drive = batch Export.image.toDrive (all-India)
+                              # direct = getDownloadURL straight to disk (city pilots)
+  drive_folder: obh_height_rasters
+  max_running_tasks: 250      # tasks submitted per wave in drive mode
+  direct_subtiles: 4          # direct mode splits each tile into N x N requests
+# Where the GeoTIFFs end up locally (Drive for desktop sync folder, or a
+# download target). Direct mode writes here itself.
+raster_dir: D:/obh_work/rasters
+
+# ---- Stage 3: per-building heights ----------------------------------------
+heights:
+  floor_height_m: 3.2         # floor-to-floor; calibrate on the pilot city
+  roof_allowance_m: 0.0       # parapet / water tank allowance subtracted first
+  max_plausible_height_m: 350 # anything above is flagged, not dropped
+  keep_geometry: true         # keep footprint WKT in the per-building output
+  workers: 3                  # parallel tiles; ~0.6 GB RAM per worker
+
+# ---- Stage 4: roll-ups ----------------------------------------------------
+aggregate:
+  h3_resolutions: [7, 8]      # r8 ~0.74 km2 (neighbourhood), r7 ~5.2 km2
+  min_buildings_per_cell: 5   # cells with fewer buildings get stats suppressed
+  # Any number of ward / locality / admin layers. id_field must be unique.
+  boundaries:
+    - name: hyderabad_ghmc_wards
+      path: C:/AGT_MAPS/Site_Suitability_Analysis/site_suitability/data/inputs/hyderabad/ward_boundaries_150/2026-10-22/ghmc_wards.kml
+      id_field: ward
+      name_field: ward
+      extra_fields: [CIRCLE, ZONE]

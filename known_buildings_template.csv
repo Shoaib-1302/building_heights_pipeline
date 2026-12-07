@@ -1,0 +1,4 @@
+name,lat,lon,floors,source,notes
+example_independent_house,17.41234,78.45678,2,street_view,delete these example rows
+example_apartment_G+4,17.42345,78.46789,5,fieldwork_prem,ground floor counts as 1
+example_tower,17.44350,78.37720,22,builder_website,

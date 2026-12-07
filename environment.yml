@@ -1,0 +1,17 @@
+name: obh
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pyarrow
+  - shapely>=2
+  - geopandas
+  - pyogrio
+  - rasterio
+  - h3-py>=4
+  - python-duckdb
+  - pyyaml
+  - tabulate
+  - earthengine-api
+  - pytest
