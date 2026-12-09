@@ -198,3 +198,7 @@ Then run `python -m obh -c config.yaml aggregate --levels bengaluru_gba_wards --
   * The real GHMC ward KML (155 wards) aggregates in 4 s.
 * **Verified live in Earth Engine (18 Nov 2026):** dataset id, bands, years, `filterDate`, and that the 4 m EPSG:4326 export grid reproduces native heights at HITEC City (p50 20.2 m, max 87.6 m).
 * **Not yet run against real data end-to-end:** the Python EE calls (`computePixels`, batch export). Step 1 above is that test.
+
+## Repository governance
+
+See [Repository Setup and Governance](docs/REPOSITORY_SETUP_AND_GOVERNANCE.md) for the clone/setup checklist, credential and data-handling rules, calibration versioning, and pull-request review workflow.
