@@ -3,3 +3,34 @@ debug_source.txt
 .pytest_cache/
 __pycache__/
 *.py[cod]
+
+# Local configuration and credentials
+config.local.yaml
+config.*.local.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+credentials.json
+token.json
+secrets/
+
+# Downloaded source data and generated outputs (keep these outside Git)
+data/
+raw/
+rasters/
+outputs/
+work/
+*.tif
+*.tiff
+*.h5
+*.hdf5
+*.gpkg
+*.parquet
+*.sqlite
+*.db
+*.log
