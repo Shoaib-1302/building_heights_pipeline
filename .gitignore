@@ -1,5 +1,34 @@
-config.yaml
-debug_source.txt
-.pytest_cache/
+﻿# Python & caches
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local machine configs & secrets (keep config.example.yaml tracked)
+config.yaml
+config_run.yaml
+credentials.json
+token.json
+client_secret*.json
+.env
+
+# Local data, logs & temporary exports
+*.log
+*.bak
+*.tif
+*.parquet
+*.gpkg
+*.geojson
+city_status.csv
+layer_check.csv
+README_DRIVE.md
+
+# Large local data, caches & test fixtures
+node_modules/
+outputs/
+cache/
+data/
+tests/data/*.geojson
+tests/data/*.csv
+tests/data/*.kml
