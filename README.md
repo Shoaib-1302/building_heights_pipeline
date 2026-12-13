@@ -1,6 +1,7 @@
+
 # Open Buildings → observed building heights (India)
 
-**Owner:** Shoaib (runs it) · **Built by:** Shreyas · **Version:** 1.0.0, 18 Nov 2026
+**Owner:** Shoaib (runs it) · **Built by:** Shreyas · **Version:** 1.1.0, Dec 2026
 
 This pipeline gives every building footprint in India an observed height and an estimated floor count. It then rolls those values up to H3 hexagons and to any ward or locality boundary you supply.
 
@@ -22,16 +23,16 @@ Regulatory limits (state building rules, master-plan zoning, airport NOCs) need 
 
 ## How it works
 
-```
- 21 CSVs ──▶ [1 ingest] ──▶ tiled Parquet (0.25° tiles, India only, conf ≥ 0.70, H3 r9)
-                              │
- Earth Engine ──▶ [2 ee-export] ──▶ one 4 m height GeoTIFF per tile (uint16 decimetres)
-                              │
-                 [3 extract] footprints × raster ─▶ per-building height, floors, class
-                              │
-                 [4 aggregate] ─▶ H3 r7/r8 + every ward/locality layer in config
-                              │
-                 [5 qa] + [calibrate] ─▶ QA report, accuracy vs known buildings
+```text
+21 CSVs ──▶ [1 ingest] ──▶ tiled Parquet (0.25° tiles, India only, conf ≥ 0.70, H3 r9)
+│
+Earth Engine ──▶ [2 ee-export / direct] ──▶ one 4 m height GeoTIFF per tile (uint16 decimetres)
+│
+[3 extract] footprints × raster ─▶ per-building height, floors, class
+│
+[4 aggregate] ──▶ H3 r7/r8 + every ward/locality layer in config
+│
+[5 qa] + [calibrate] ──▶ QA report, accuracy vs known buildings
 ```
 
 * Every stage is **resumable** and tracked in `work_dir/manifest.sqlite`. If it crashes or the laptop sleeps, run the same command again. Finished work is skipped, and a half-finished CSV is cleaned up and redone.
@@ -48,11 +49,11 @@ Regulatory limits (state building rules, master-plan zoning, airport NOCs) need 
   * About 30–40 GB for rasters.
   * About 50 GB for stage 3.
 * A Google account with Earth Engine access and a Cloud project id.
-* For the all-India run in `drive` mode: Google Drive for desktop, with enough Drive quota (about 40 GB) for the exported rasters.
+* For `drive` batch exports: either Google Drive for Desktop or `download_rasters.py` (Drive API fetcher) with ~40 GB Drive space.
 
 ## One-time setup
 
-Full step-by-step instructions are in **SHOAIB_RUNBOOK.md**. Short version (Anaconda Prompt):
+Full step-by-step instructions are in **SHOAIB_RUNBOOK.md**. Short version (Anaconda Prompt / PowerShell):
 
 ```bat
 cd C:\AGT_MAPS\Site_Suitability_Analysis\building_heights_pipeline
@@ -60,12 +61,12 @@ conda env create -f environment.yml
 conda activate obh
 python -m pytest -q tests
 earthengine authenticate
-copy config.example.yaml config.yaml
-notepad config.yaml
-python -m obh -c config.yaml ee-smoke
+copy config.example.yaml config_run.yaml
+notepad config_run.yaml
+python -m obh -c config_run.yaml ee-smoke
 ```
 
-`pytest` must say `13 passed`. In `config.yaml`, edit the paths and `earth_engine.project`.
+`pytest` must say `13 passed`. In `config_run.yaml`, edit the paths and `earth_engine.project`.
 
 `ee-smoke` should print 3 bands, `year_filter_used: filterDate`, and HITEC City heights of roughly p50 20 m, p90 44 m and max 88 m. It also writes `rasters/_smoke_test.tif`. Open it in QGIS over satellite imagery; the towers should light up.
 
@@ -74,46 +75,74 @@ Download the 21 CSVs from Drive into `raw_csv_dir`. Set `ingest.country_boundary
 ## Step 1: pilot city (Hyderabad), about 1 day
 
 ```bat
-python -m obh -c config.yaml ingest
-python -m obh -c config.yaml tiles-for-bbox 78.24 17.29 78.62 17.56
-python -m obh -c config.yaml ee-export --mode direct --tiles T0072_0069 T0072_0070 T0073_0069 T0073_0070 T0074_0069 T0074_0070
-python -m obh -c config.yaml extract --tiles T0072_0069 T0072_0070 T0073_0069 T0073_0070 T0074_0069 T0074_0070
-python -m obh -c config.yaml aggregate --export-buildings
-python -m obh -c config.yaml qa
-python -m obh -c config.yaml calibrate known_buildings_hyderabad.csv
+python -m obh -c config_run.yaml ingest
+python -m obh -c config_run.yaml tiles-for-bbox 78.24 17.29 78.62 17.56
+python -m obh -c config_run.yaml ee-export --mode direct --tiles T0072_0069 T0072_0070 T0073_0069 T0073_0070 T0074_0069 T0074_0070
+python -m obh -c config_run.yaml extract --tiles T0072_0069 T0072_0070 T0073_0069 T0073_0070 T0074_0069 T0074_0070
+python -m obh -c config_run.yaml aggregate --export-buildings
+python -m obh -c config_run.yaml qa
+python -m obh -c config_run.yaml calibrate known_buildings_hyderabad.csv
 ```
 
 **Calibration file:** about 30 buildings with counted floors, such as Prem's fieldwork or a Street View count. Mix independent houses, G+2 to G+5 apartments and towers. Columns: `name,lat,lon,floors` (ground floor counts as 1). `calibrate` prints the floor MAE, the bias, the % within ±1 floor and `best_fit_floor_height_m`. Put that last value into `heights.floor_height_m`, then re-run `extract --force` and `aggregate`.
 
 **Pilot sign-off checklist:**
 
-- [ ] Most of the 25 tallest buildings in `qa_report.md` are real towers (map links are included).
-- [ ] At least 70% of calibration buildings are within ±1 floor.
-- [ ] Ward map (`outputs/hyderabad_ghmc_wards.gpkg`) shows HITEC City, Gachibowli and Kondapur as the tallest wards and the old city as low-rise.
-- [ ] `pct_with_height` is above 90% in built-up wards.
+* [ ] Most of the 25 tallest buildings in `qa_report.md` are real towers (map links are included).
+* [ ] At least 70% of calibration buildings are within ±1 floor.
+* [ ] Ward map (`outputs/hyderabad_ghmc_wards.gpkg`) shows HITEC City, Gachibowli and Kondapur as the tallest wards and the old city as low-rise.
+* [ ] `pct_with_height` is above 90% in built-up wards.
 
 ## Step 2: all-India
 
-```bat
-python -m obh -c config.yaml ee-export --watch
-python -m obh -c config.yaml rasters-scan
-python -m obh -c config.yaml extract
-python -m obh -c config.yaml aggregate --export-buildings
-python -m obh -c config.yaml qa
+### Recommended: Hybrid High-Throughput Download (Direct + Drive Queue)
+
+Running multi-worker `computePixels` alongside batch Drive exports downloads ~4,900 India tiles in **~12–16 hours** instead of waiting days on the EE batch queue alone:
+
+```powershell
+# Terminal 1: Batch-submit up to 250 Drive tasks and watch local raster counts
+python -m obh -c config_run.yaml ee-export --watch
+
+# Terminal 2: 4-worker parallel direct download (~300 tiles/hr straight to disk)
+python run_parallel_direct.py tiles.txt --workers 4 --chunk 20 --stagger 20
+
+# Terminal 3: Auto-download completed Drive exports to raster_dir & mark local
+python download_rasters.py
 ```
 
-Or run `run_pipeline.bat`, which does all of the above in order. Check progress at any time with `python -m obh -c config.yaml status`.
+Once rasters arrive (or incrementally while downloads run), scan and run extraction, aggregation, and QA:
+
+```bat
+python -m obh -c config_run.yaml rasters-scan
+python -m obh -c config_run.yaml extract
+python -m obh -c config_run.yaml aggregate --export-buildings
+python -m obh -c config_run.yaml qa
+```
+
+### Standard Batch-Only Mode
+
+Alternatively, run `run_pipeline.bat` or execute sequentially:
+
+```bat
+python -m obh -c config_run.yaml ee-export --watch
+python -m obh -c config_run.yaml rasters-scan
+python -m obh -c config_run.yaml extract
+python -m obh -c config_run.yaml aggregate --export-buildings
+python -m obh -c config_run.yaml qa
+```
+
+Check progress at any time with `python -m obh -c config_run.yaml status`.
 
 Expected time:
 
 * Ingest: about 2–4 h.
-* EE exports: about 4,000 tiles. These run unattended in Google's queue, typically **3–7 days** depending on the EE quota. You can close the laptop and re-run `ee-export --watch` later.
-* Extract: about 2–4 h.
+* EE exports (~4,924 India tiles): **~12–16 h** in hybrid mode (`run_parallel_direct.py` + `ee-export --watch`), or **3–7 days** in batch-only Drive mode depending on EE quota.
+* Extract: about 2–4 h (resumable; skips tiles already in `manifest.sqlite`).
 * Aggregate: under 1 h.
 
 ## Adding wards or localities for any city
 
-Add a block under `aggregate.boundaries` in `config.yaml`. Any format GeoPandas reads works (KML, GeoJSON, SHP, GPKG). `id_field` must be unique.
+Add a block under `aggregate.boundaries` in `config_run.yaml`. Any format GeoPandas reads works (KML, GeoJSON, SHP, GPKG). `id_field` must be unique.
 
 ```yaml
     - name: bengaluru_gba_wards
@@ -123,12 +152,12 @@ Add a block under `aggregate.boundaries` in `config.yaml`. Any format GeoPandas 
       extra_fields: [zone]
 ```
 
-Then run `python -m obh -c config.yaml aggregate --levels bengaluru_gba_wards --export-buildings`. Only that layer is computed, so it takes minutes.
+Then run `python -m obh -c config_run.yaml aggregate --levels bengaluru_gba_wards --export-buildings`. Only that layer is computed, so it takes minutes.
 
 ## Outputs (`work_dir/outputs/`)
 
 | File | One row per | Use |
-|---|---|---|
+| --- | --- | --- |
 | `h3_r8.*`, `h3_r7.*` (.parquet / .csv / .gpkg) | H3 cell (0.74 km² / 5.2 km²) | All-India layer, the same everywhere |
 | `<boundary name>.*` | ward / locality | City ward intelligence |
 | `buildings_<boundary name>.parquet` | building (with footprint WKT and ward id) | Building-level analysis |
@@ -174,27 +203,22 @@ Then run `python -m obh -c config.yaml aggregate --levels bengaluru_gba_wards --
 ## Troubleshooting
 
 | Symptom | Fix |
-|---|---|
+| --- | --- |
 | `ee-smoke` asks to sign in every time | Run `earthengine authenticate` once, and check that `earth_engine.project` is correct |
-| `computePixels` 429 / quota errors | The code retries with back-off. If they persist, lower `direct_subtiles` or switch to `drive` mode |
+| `computePixels` 429 / quota errors | The code retries with back-off. If they persist, reduce `--workers` in `run_parallel_direct.py` or lower `direct_subtiles` |
+| Tiles stuck as `exported` in Drive | Run `python download_rasters.py` (or wait for Google Drive for Desktop sync), then run `rasters-scan` |
 | Tiles stuck as `submitted` | Check https://code.earthengine.google.com/tasks, then re-run `ee-export --watch` |
-| `extract` says `no_raster` | The raster isn't in `raster_dir` yet. Finish the Drive sync and run `rasters-scan` |
+| `extract` says `no_raster` | The raster isn't in `raster_dir` yet. Let downloads finish and run `rasters-scan` |
 | MemoryError in extract | Set `heights.workers: 1` |
 | Need to redo one tile | `extract --tiles T0073_0069 --force` |
 
-## Testing status
+## Testing & Production Status
 
-* **Automated:** `pytest tests`, 13 tests.
-  * Grid and H3 maths, checked against the h3 library.
-  * Per-building statistics.
-  * Ingest on real Open Buildings rows from file 371: filtering, de-duplication and resume after a crash.
-  * Country and confidence filters.
-  * Exact recovery of known heights and floors from synthetic rasters, including multi-file tiles.
-  * Ward roll-ups checked number by number.
-  * Calibration.
-  * The Earth Engine stage against a fake EE: request grids, sub-tile coverage, wave limits, retries and state tracking.
+* **Automated:** `pytest tests`, 13 tests covering H3 math, per-building statistics, ingest deduplication/resume, country/confidence filters, synthetic raster recovery, ward roll-ups, calibration, and mocked EE export states.
 * **Benchmarked:**
   * 1 M buildings: ingest in 3 s and extraction in 14 s on 2 cores.
   * The real GHMC ward KML (155 wards) aggregates in 4 s.
-* **Verified live in Earth Engine (18 Nov 2026):** dataset id, bands, years, `filterDate`, and that the 4 m EPSG:4326 export grid reproduces native heights at HITEC City (p50 20.2 m, max 87.6 m).
-* **Not yet run against real data end-to-end:** the Python EE calls (`computePixels`, batch export). Step 1 above is that test.
+
+* **Verified live in Earth Engine & Production (Nov–Dec 2026):**
+  * Dataset ID, bands, years (`filterDate`), and 4 m EPSG:4326 export grid verified against HITEC City (p50 20.2 m, max 87.6 m).
+  * End-to-end all-India execution verified across 4,924 tiles using hybrid `computePixels` (`run_parallel_direct.py`), batch Drive exports (`ee-export --watch` + `download_rasters.py`), and `extract`.
