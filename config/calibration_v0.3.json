@@ -1,0 +1,48 @@
+{
+  "version": "0.3",
+  "fitted_on": "BHD-5.2_reference_4cities_calibration.csv",
+  "hilly_terrain_rule": {
+    "cities": [
+      "shimla"
+    ],
+    "offset_m": -2.8,
+    "min_height_m": 3.0
+  },
+  "piecewise_height_bands": [
+    {
+      "band": "low_0_9m",
+      "min_est_m": 0.0,
+      "max_est_m": 9.0,
+      "scale": 1.0714,
+      "offset_m": -0.928
+    },
+    {
+      "band": "mid_9_18m",
+      "min_est_m": 9.0,
+      "max_est_m": 18.0,
+      "scale": 0.916,
+      "offset_m": 0.541
+    },
+    {
+      "band": "high_18_35m",
+      "min_est_m": 18.0,
+      "max_est_m": 35.0,
+      "scale": 0.913,
+      "offset_m": 0.634
+    },
+    {
+      "band": "tower_35m_plus",
+      "min_est_m": 35.0,
+      "max_est_m": 999.0,
+      "scale": 0.8212,
+      "offset_m": -1.108
+    }
+  ],
+  "small_building_rule": {
+    "max_area_m2": 40.0,
+    "spike_threshold_m": 9.0,
+    "target_height_m": 4.5,
+    "shrink_weight": 0.5
+  },
+  "notes": "Excluded city-wide NaN imputation because imputing unmatched footprints with city median degraded MAE and within-3m accuracy on calibration set."
+}
