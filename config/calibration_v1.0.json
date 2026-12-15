@@ -1,0 +1,8 @@
+{
+  "n_points": 2071,
+  "n_matched_with_height": 1719,
+  "floors_mae": 1.31,
+  "floors_bias": -0.54,
+  "within_1_floor_pct": 73.8,
+  "best_fit_floor_height_m": 3.2
+}
