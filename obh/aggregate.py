@@ -32,6 +32,8 @@ def _con(cfg: Config) -> duckdb.DuckDBPyConnection:
     tmp.mkdir(parents=True, exist_ok=True)
     con.execute(f"SET temp_directory='{tmp.as_posix()}'")
     con.execute("SET preserve_insertion_order=false")
+    con.execute("SET threads=1")
+    con.execute("SET memory_limit='4GB'")
     glob = (cfg.stage3_dir / "*.parquet").as_posix()
     cap = float(cfg["heights"]["max_plausible_height_m"])
     con.execute(f"""
@@ -40,7 +42,7 @@ def _con(cfg: Config) -> duckdb.DuckDBPyConnection:
                CASE WHEN height_m <= {cap} THEN height_m END AS height_m,
                CASE WHEN height_m <= {cap} THEN floors_est END AS floors_est,
                CASE WHEN height_m <= {cap} THEN gfa_est_m2 END AS gfa_est_m2
-        FROM read_parquet('{glob}')
+        FROM read_parquet('{glob}', union_by_name=True)
     """)
     return con
 
@@ -101,7 +103,24 @@ def finish(df: pd.DataFrame, area_m2: pd.Series, min_n: int) -> pd.DataFrame:
 
 def h3_level(cfg: Config, con, res: int) -> pd.DataFrame:
     col = f"h3_r{res}"
-    df = con.execute(metric_sql(col)).df()
+    cached_pq = Path(cfg.out_dir) / f"{col}.parquet"
+    if cached_pq.exists() and cached_pq.stat().st_size > 1_000_000:
+        log.info(f"{col}: reusing pre-computed {cached_pq} ({cached_pq.stat().st_size / 1e6:.1f} MB)")
+        return pd.read_parquet(cached_pq)
+    parts = []
+    local_con = _con(cfg)
+    try:
+        for k in range(64):
+            if k > 0 and k % 8 == 0:
+                local_con.close()
+                local_con = _con(cfg)
+            sql = metric_sql(col).replace("FROM b", f"FROM b WHERE (h3_r7 & 63) = {k}")
+            parts.append(local_con.execute(sql).df())
+            if (k + 1) % 16 == 0:
+                log.info(f"h3_r{res}: completed {k + 1}/64 buckets")
+    finally:
+        local_con.close()
+    df = pd.concat(parts, ignore_index=True)
     cells = df["unit_id"].astype("uint64").to_numpy()
     strs = [h3.int_to_str(int(c)) for c in cells]
     area = pd.Series([h3.cell_area(s, unit="m^2") for s in strs])
@@ -153,7 +172,7 @@ def boundary_level(cfg: Config, con, spec: dict, export_buildings: bool = False)
     if export_buildings:
         out = cfg.out_dir / f"buildings_{name}.parquet"
         glob = (cfg.stage3_dir / "*.parquet").as_posix()
-        con.execute(f"""COPY (SELECT s.*, bw.unit_id AS {name}_id FROM read_parquet('{glob}') s JOIN bw USING (bid))
+        con.execute(f"""COPY (SELECT s.*, bw.unit_id AS {name}_id FROM read_parquet('{glob}', union_by_name=True) s JOIN bw USING (bid))
                         TO '{out.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)""")
         log.info("  [%s] per-building file: %s", name, out)
     con.unregister("bw")

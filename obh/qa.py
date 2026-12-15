@@ -19,7 +19,7 @@ def report(cfg: Config) -> dict:
     s = man.summary()
     glob = (cfg.stage3_dir / "*.parquet").as_posix()
     con = duckdb.connect()
-    q = lambda sql: con.execute(sql.replace("{B}", f"read_parquet('{glob}')")).df()  # noqa: E731
+    q = lambda sql: con.execute(sql.replace("{B}", f"read_parquet('{glob}', union_by_name=True)")).df()  # noqa: E731
     overall = q("""SELECT COUNT(*) n, COUNT(height_m) n_h, ROUND(100.0*COUNT(height_m)/COUNT(*),1) pct_h,
                    ROUND(MEDIAN(height_m),1) med_h, ROUND(QUANTILE_CONT(height_m,0.99),1) p99_h,
                    ROUND(MAX(height_m),1) max_h, SUM(CASE WHEN height_flag='implausible' THEN 1 ELSE 0 END) n_implausible
@@ -77,7 +77,7 @@ def calibrate(cfg: Config, known_csv: str, search_m: float = 15.0) -> pd.DataFra
         m = con.execute(f"""
             SELECT bid, lat, lon, height_m, floors_est, area_m2,
                    ((lat-{r.lat})*111320)^2 + ((lon-{r.lon})*111320*cos(radians({r.lat})))^2 AS d2
-            FROM read_parquet('{glob}')
+            FROM read_parquet('{glob}', union_by_name=True)
             WHERE lat BETWEEN {r.lat - d} AND {r.lat + d} AND lon BETWEEN {r.lon - d} AND {r.lon + d}
             ORDER BY d2 LIMIT 1""").df()
         if m.empty or m.d2.iloc[0] > search_m ** 2:
