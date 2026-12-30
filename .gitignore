@@ -1,0 +1,39 @@
+﻿# Python / Conda / venv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local cleanup scripts & run artifacts
+audit_obh.ps1
+verify_and_clean_states.ps1
+bhd_6_6_dry_run_outputs/dry_run_state.json
+logs/
+qa_output_test/
+tiles_*.txt
+parallel_done_year*.txt
+
+# Large geospatial & Drive data (keep out of Git)
+*.geojson
+*.parquet
+*.tif
+*.tiff
+*.gpkg
+*.sqlite
+*.zip
+*.7z
+*.csv
+!requirements.txt
+!config/*.json
+!missing_boundaries/**/README.txt
+
+# Secrets & local configs
+.env
+*.pem
+*.key
+*client_secret*.json
+rclone.conf

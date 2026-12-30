@@ -1,0 +1,1656 @@
+paths:
+  outputs_dir: C:/obh/work/outputs
+  boundaries_dir: C:/obh/boundaries
+  rasters_dir: C:/obh/work/rasters
+  reference_dir: C:/obh
+  raw_csv_dir: C:/obh/raw
+cities:
+  hyderabad:
+    footprint_tokens:
+    - 3bd
+    tiles:
+    - T0072_0069
+    - T0072_0070
+    - T0073_0069
+    - T0073_0070
+    - T0074_0069
+    - T0074_0070
+    notes: Pilot city. Calibrated on 36 OSM-tagged buildings (52.8% within 1 floor
+      at 3.5 m/floor, below the 70% target; towers under-counted, height capped near
+      100 m). 76.2% of buildings have a height. Pending sign-off.
+    ward_layers:
+    - name: hyderabad_ghmc_wards
+      boundary_file: ghmc_wards.kml
+      credit: 'Ward boundaries: GHMC 2022 ward map (listed as public domain)'
+    extra_files:
+    - hyderabad_ghmc_wards_150.csv
+    - ward_map_floors_p90.png
+    - calibration_summary.json
+    - calibration_matches.csv
+    reference_files:
+    - known_buildings_hyderabad_osm.csv
+    - known_buildings_candidates.csv
+  mumbai:
+    footprint_tokens:
+    - 3bf
+    tiles:
+    - T0051_0075
+    - T0051_0076
+    - T0051_0077
+    notes: Not calibrated. Only 59.5% of buildings have a height (city-wide, size-driven);
+      report coverage with every figure. Ward boundaries are the 2017 BMC set.
+    ward_layers:
+    - name: mumbai_bmc_wards_227
+      boundary_file: mumbai_bmc_wards_227.geojson
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)'
+    - name: mumbai_bmc_wards_24
+      boundary_file: mumbai_bmc_wards_24.geojson
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)'
+  ahmedabad:
+    footprint_tokens:
+    - '395'
+    tiles:
+    - T0049_0091
+    - T0049_0092
+    - T0050_0091
+    - T0050_0092
+    notes: Not calibrated. Ward map vintage unknown (AMC area has grown since).
+    ward_layers:
+    - name: ahmedabad_amc_wards_48
+      boundary_file: ahmedabad_amc_wards_48.geojson
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)'
+  jaipur:
+    footprint_tokens:
+    - '397'
+    tiles:
+    - T0062_0107
+    - T0062_0108
+    - T0063_0107
+    - T0063_0108
+    notes: Not calibrated. Ward layer is DataMeet's old 77-ward layout, which no longer
+      matches current JMC wards.
+    ward_layers:
+    - name: jaipur_jmc_wards_77
+      boundary_file: jaipur_jmc_wards_77_datameet.geojson
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)'
+  bengaluru:
+    footprint_tokens:
+    - 3bb
+    tiles:
+    - T0069_0051
+    - T0069_0052
+    - T0070_0051
+    - T0070_0052
+    - T0071_0051
+    - T0071_0052
+    notes: Not calibrated. Ward layer is the 243-ward 2022 BBMP delimitation; a newer
+      2025 Greater Bengaluru Authority ward map exists (OpenCity, public domain).
+    ward_layers:
+    - name: bengaluru_bbmp_wards_243
+      boundary_file: bengaluru_bbmp_wards_243.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN),
+        from KGIS/KSRSAC'
+  faridabad:
+    footprint_tokens:
+    - '391'
+    tiles:
+    - T0068_0113
+    - T0068_0114
+    - T0069_0113
+    - T0069_0114
+    notes: Not calibrated. 40-ward layer; vintage unknown.
+    ward_layers:
+    - name: faridabad_mcf_wards_40
+      boundary_file: faridabad_mcf_wards_40.geojson
+      id_field: ward_no
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)'
+  kochi:
+    footprint_tokens:
+    - 3b1
+    tiles:
+    - T0064_0039
+    - T0064_0040
+    - T0065_0039
+    - T0065_0040
+    notes: Not calibrated. Ward layer has only the 71 labelled wards of 77 polygons
+      (Kochi has more wards officially); OpenCity has a Kochi Wards Map that may be
+      more complete.
+    ward_layers:
+    - name: kochi_kmc_wards_71
+      boundary_file: kochi_kmc_wards_71.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Ward boundaries: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN),
+        from Kerala OpenSDI'
+  visakhapatnam:
+    footprint_tokens:
+    - 3a3
+    tiles:
+    - T0087_0068
+    - T0087_0069
+    - T0087_0070
+    - T0087_0071
+    - T0087_0072
+    - T0087_0073
+    - T0087_0074
+    - T0088_0068
+    - T0088_0069
+    - T0088_0070
+    - T0088_0071
+    - T0088_0072
+    - T0088_0073
+    - T0088_0074
+    - T0089_0068
+    - T0089_0069
+    - T0089_0070
+    - T0089_0071
+    - T0089_0072
+    - T0089_0073
+    - T0089_0074
+    - T0090_0068
+    - T0090_0069
+    - T0090_0070
+    - T0090_0071
+    - T0090_0072
+    - T0090_0073
+    - T0090_0074
+    - T0091_0068
+    - T0091_0069
+    - T0091_0070
+    - T0091_0071
+    - T0091_0072
+    - T0091_0073
+    - T0091_0074
+    - T0092_0068
+    - T0092_0069
+    - T0092_0070
+    - T0092_0071
+    - T0092_0072
+    - T0092_0073
+    - T0092_0074
+    - T0093_0068
+    - T0093_0069
+    - T0093_0070
+    - T0093_0071
+    - T0093_0072
+    - T0093_0073
+    - T0093_0074
+    ward_layers:
+    - name: visakhapatnam_adm3_areas_43
+      boundary_file: visakhapatnam_adm3_areas_43.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  guwahati:
+    footprint_tokens:
+    - '375'
+    tiles:
+    - T0126_0104
+    - T0127_0104
+    ward_layers:
+    - name: guwahati_gmc_wards_60
+      boundary_file: guwahati_gmc_wards_60.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Ward boundaries: OpenCity.in (public domain)'
+  patna:
+    footprint_tokens:
+    - '399'
+    - 39f
+    tiles:
+    - T0098_0100
+    - T0098_0101
+    - T0098_0102
+    - T0099_0100
+    - T0099_0101
+    - T0099_0102
+    - T0100_0100
+    - T0100_0101
+    - T0100_0102
+    - T0101_0100
+    - T0101_0101
+    - T0101_0102
+    - T0102_0100
+    - T0102_0101
+    - T0102_0102
+    - T0103_0100
+    - T0103_0101
+    - T0103_0102
+    ward_layers:
+    - name: patna_adm3_areas_23
+      boundary_file: patna_adm3_areas_23.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  raipur:
+    footprint_tokens:
+    - 3a3
+    tiles:
+    - T0086_0083
+    - T0086_0084
+    - T0086_0085
+    - T0086_0086
+    - T0087_0083
+    - T0087_0084
+    - T0087_0085
+    - T0087_0086
+    - T0088_0083
+    - T0088_0084
+    - T0088_0085
+    - T0088_0086
+    ward_layers:
+    - name: raipur_adm3_areas_4
+      boundary_file: raipur_adm3_areas_4.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  surat:
+    footprint_tokens:
+    - 3bd
+    - 3bf
+    tiles:
+    - T0050_0083
+    - T0050_0084
+    - T0050_0085
+    - T0050_0086
+    - T0051_0083
+    - T0051_0084
+    - T0051_0085
+    - T0051_0086
+    - T0052_0083
+    - T0052_0084
+    - T0052_0085
+    - T0052_0086
+    - T0053_0083
+    - T0053_0084
+    - T0053_0085
+    - T0053_0086
+    - T0054_0083
+    - T0054_0084
+    - T0054_0085
+    - T0054_0086
+    ward_layers:
+    - name: surat_adm3_areas_14
+      boundary_file: surat_adm3_areas_14.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  ranchi:
+    footprint_tokens:
+    - '399'
+    - 39f
+    tiles:
+    - T0099_0091
+    - T0099_0092
+    - T0099_0093
+    - T0099_0094
+    - T0100_0091
+    - T0100_0092
+    - T0100_0093
+    - T0100_0094
+    - T0101_0091
+    - T0101_0092
+    - T0101_0093
+    - T0101_0094
+    - T0102_0091
+    - T0102_0092
+    - T0102_0093
+    - T0102_0094
+    - T0103_0091
+    - T0103_0092
+    - T0103_0093
+    - T0103_0094
+    ward_layers:
+    - name: ranchi_adm3_areas_18
+      boundary_file: ranchi_adm3_areas_18.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  thiruvananthapuram:
+    footprint_tokens:
+    - 3b1
+    tiles:
+    - T0066_0033
+    - T0066_0034
+    - T0066_0035
+    - T0067_0033
+    - T0067_0034
+    - T0067_0035
+    - T0068_0033
+    - T0068_0034
+    - T0068_0035
+    - T0069_0033
+    - T0069_0034
+    - T0069_0035
+    ward_layers:
+    - name: thiruvananthapuram_adm3_areas_6
+      boundary_file: thiruvananthapuram_adm3_areas_6.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  indore:
+    footprint_tokens:
+    - '397'
+    tiles:
+    - T0061_0089
+    - T0061_0090
+    - T0061_0091
+    - T0061_0092
+    - T0062_0089
+    - T0062_0090
+    - T0062_0091
+    - T0062_0092
+    - T0063_0089
+    - T0063_0090
+    - T0063_0091
+    - T0063_0092
+    - T0064_0089
+    - T0064_0090
+    - T0064_0091
+    - T0064_0092
+    - T0065_0089
+    - T0065_0090
+    - T0065_0091
+    - T0065_0092
+    ward_layers:
+    - name: indore_adm3_areas_10
+      boundary_file: indore_imc_wards_10.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries ADM3'
+  bhopal:
+    footprint_tokens:
+    - '397'
+    tiles:
+    - T0068_0092
+    - T0068_0093
+    - T0068_0094
+    - T0068_0095
+    - T0069_0092
+    - T0069_0093
+    - T0069_0094
+    - T0069_0095
+    - T0070_0092
+    - T0070_0093
+    - T0070_0094
+    - T0070_0095
+    ward_layers:
+    - name: bhopal_adm3_areas_3
+      boundary_file: bhopal_bmc_wards_3.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries ADM3'
+  pune:
+    footprint_tokens:
+    - 3bd
+    - 3bf
+    tiles:
+    - T0053_0071
+    - T0053_0072
+    - T0053_0073
+    - T0053_0074
+    - T0053_0075
+    - T0053_0076
+    - T0053_0077
+    - T0054_0071
+    - T0054_0072
+    - T0054_0073
+    - T0054_0074
+    - T0054_0075
+    - T0054_0076
+    - T0054_0077
+    - T0055_0071
+    - T0055_0072
+    - T0055_0073
+    - T0055_0074
+    - T0055_0075
+    - T0055_0076
+    - T0055_0077
+    - T0056_0071
+    - T0056_0072
+    - T0056_0073
+    - T0056_0074
+    - T0056_0075
+    - T0056_0076
+    - T0056_0077
+    - T0057_0071
+    - T0057_0072
+    - T0057_0073
+    - T0057_0074
+    - T0057_0075
+    - T0057_0076
+    - T0057_0077
+    - T0058_0071
+    - T0058_0072
+    - T0058_0073
+    - T0058_0074
+    - T0058_0075
+    - T0058_0076
+    - T0058_0077
+    - T0059_0071
+    - T0059_0072
+    - T0059_0073
+    - T0059_0074
+    - T0059_0075
+    - T0059_0076
+    - T0059_0077
+    - T0060_0071
+    - T0060_0072
+    - T0060_0073
+    - T0060_0074
+    - T0060_0075
+    - T0060_0076
+    - T0060_0077
+    ward_layers:
+    - name: pune_adm3_areas_14
+      boundary_file: pune_pmc_wards_14.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries ADM3'
+  nagpur:
+    footprint_tokens:
+    - 3a3
+    - 3bd
+    tiles:
+    - T0072_0082
+    - T0072_0083
+    - T0072_0084
+    - T0072_0085
+    - T0072_0086
+    - T0073_0082
+    - T0073_0083
+    - T0073_0084
+    - T0073_0085
+    - T0073_0086
+    - T0074_0082
+    - T0074_0083
+    - T0074_0084
+    - T0074_0085
+    - T0074_0086
+    - T0075_0082
+    - T0075_0083
+    - T0075_0084
+    - T0075_0085
+    - T0075_0086
+    - T0076_0082
+    - T0076_0083
+    - T0076_0084
+    - T0076_0085
+    - T0076_0086
+    - T0077_0082
+    - T0077_0083
+    - T0077_0084
+    - T0077_0085
+    - T0077_0086
+    - T0078_0082
+    - T0078_0083
+    - T0078_0084
+    - T0078_0085
+    - T0078_0086
+    ward_layers:
+    - name: nagpur_adm3_areas_14
+      boundary_file: nagpur_nmc_wards_14.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries ADM3'
+  bhubaneswar:
+    footprint_tokens:
+    - 3a1
+    - 3a3
+    tiles:
+    - T0099_0078
+    - T0099_0079
+    - T0099_0080
+    - T0099_0081
+    - T0100_0078
+    - T0100_0079
+    - T0100_0080
+    - T0100_0081
+    - T0101_0078
+    - T0101_0079
+    - T0101_0080
+    - T0101_0081
+    - T0102_0078
+    - T0102_0079
+    - T0102_0080
+    - T0102_0081
+    - T0103_0078
+    - T0103_0079
+    - T0103_0080
+    - T0103_0081
+    - T0104_0078
+    - T0104_0079
+    - T0104_0080
+    - T0104_0081
+    ward_layers:
+    - name: bhubaneswar_adm3_areas_22
+      boundary_file: bhubaneswar_bmc_wards_22.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries ADM3'
+  ludhiana:
+    footprint_tokens:
+    - '391'
+    tiles:
+    - T0061_0122
+    - T0061_0123
+    - T0061_0124
+    - T0062_0122
+    - T0062_0123
+    - T0062_0124
+    - T0063_0122
+    - T0063_0123
+    - T0063_0124
+    - T0064_0122
+    - T0064_0123
+    - T0064_0124
+    - T0065_0122
+    - T0065_0123
+    - T0065_0124
+    ward_layers:
+    - name: ludhiana_adm3_areas_7
+      boundary_file: ludhiana_adm3_areas_7.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  chennai:
+    footprint_tokens:
+    - 3a5
+    tiles:
+    - T0080_0051
+    - T0080_0052
+    - T0081_0051
+    - T0081_0052
+    ward_layers:
+    - name: chennai_adm3_areas_1
+      boundary_file: chennai_adm3_areas_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  delhi:
+    footprint_tokens:
+    - '391'
+    tiles:
+    - T0067_0113
+    - T0067_0114
+    - T0067_0115
+    - T0068_0113
+    - T0068_0114
+    - T0068_0115
+    - T0069_0113
+    - T0069_0114
+    - T0069_0115
+    ward_layers:
+    - name: delhi_adm3_areas_33
+      boundary_file: delhi_adm3_areas_33.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  lucknow:
+    footprint_tokens:
+    - '399'
+    tiles:
+    - T0082_0105
+    - T0082_0106
+    - T0082_0107
+    - T0082_0108
+    - T0083_0105
+    - T0083_0106
+    - T0083_0107
+    - T0083_0108
+    - T0084_0105
+    - T0084_0106
+    - T0084_0107
+    - T0084_0108
+    ward_layers:
+    - name: lucknow_adm3_areas_5
+      boundary_file: lucknow_adm3_areas_5.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  kanpur:
+    footprint_tokens:
+    - '399'
+    tiles:
+    - T0079_0103
+    - T0079_0104
+    - T0079_0105
+    - T0079_0106
+    - T0079_0107
+    - T0080_0103
+    - T0080_0104
+    - T0080_0105
+    - T0080_0106
+    - T0080_0107
+    - T0081_0103
+    - T0081_0104
+    - T0081_0105
+    - T0081_0106
+    - T0081_0107
+    - T0082_0103
+    - T0082_0104
+    - T0082_0105
+    - T0082_0106
+    - T0082_0107
+    ward_layers:
+    - name: kanpur_adm3_areas_4
+      boundary_file: kanpur_adm3_areas_4.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  kolkata:
+    footprint_tokens:
+    - 39f
+    - 3a1
+    tiles:
+    - T0112_0089
+    - T0112_0090
+    - T0113_0089
+    - T0113_0090
+    ward_layers:
+    - name: kolkata_adm3_areas_1
+      boundary_file: kolkata_adm3_areas_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: geoBoundaries'
+  coimbatore:
+    footprint_tokens:
+    - 3bb
+    tiles:
+    - T0067_0043
+    - T0067_0044
+    - T0068_0043
+    - T0068_0044
+    ward_layers:
+    - name: coimbatore_ulb_boundary_1
+      boundary_file: coimbatore_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: Tamil Nadu ULB Boundary'
+  kodaikanal:
+    footprint_tokens:
+    - 3b1
+    tiles:
+    - T0069_0040
+    - T0069_0041
+    - T0070_0040
+    - T0070_0041
+    ward_layers:
+    - name: kodaikanal_ulb_boundary_1
+      boundary_file: kodaikanal_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: Tamil Nadu ULB Boundary'
+  salem:
+    footprint_tokens:
+    - 3bb
+    tiles:
+    - T0072_0046
+    ward_layers:
+    - name: salem_ulb_boundary_1
+      boundary_file: salem_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: Tamil Nadu ULB Boundary'
+  madurai:
+    footprint_tokens:
+    - 3b1
+    tiles:
+    - T0072_0039
+    ward_layers:
+    - name: madurai_mcorp_wards_100
+      boundary_file: madurai_mcorp_wards_100.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Ward boundaries: Madurai Corporation'
+  erode:
+    footprint_tokens:
+    - 3bb
+    tiles:
+    - T0070_0044
+    - T0070_0045
+    - T0071_0044
+    - T0071_0045
+    ward_layers:
+    - name: erode_taluk_boundary_1
+      boundary_file: erode_taluk_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: OpenStreetMap (ODbL)'
+  vijayawada:
+    footprint_tokens:
+    - 3a3
+    tiles:
+    - T0082_0065
+    - T0082_0066
+    ward_layers:
+    - name: vijayawada_ulb_boundary_1
+      boundary_file: vijayawada_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: (c) OpenStreetMap contributors (ODbL)'
+  guntur:
+    footprint_tokens:
+    - 3a3
+    - 3a5
+    tiles:
+    - T0081_0064
+    - T0081_0065
+    - T0082_0064
+    - T0082_0065
+    ward_layers:
+    - name: guntur_ulb_boundary_1
+      boundary_file: guntur_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: (c) OpenStreetMap contributors (ODbL)'
+  silchar:
+    footprint_tokens:
+    - '375'
+    tiles:
+    - T0130_0098
+    - T0130_0099
+    - T0130_0100
+    - T0131_0098
+    - T0131_0099
+    - T0131_0100
+    ward_layers:
+    - name: silchar_ulb_boundary_1
+      boundary_file: silchar_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: (c) OpenStreetMap contributors (ODbL)'
+  mysuru:
+    footprint_tokens:
+    - 3bb
+    tiles:
+    - T0066_0048
+    - T0066_0049
+    ward_layers:
+    - name: mysuru_ulb_boundary_1
+      boundary_file: mysuru_ulb_boundary_1.geojson
+      id_field: ward_no
+      name_field: ward_name
+      credit: 'Boundaries: (c) OpenStreetMap contributors (ODbL)'
+
+  gaya:
+    footprint_tokens: ["39f"]
+    tiles: [T0099_0098, T0099_0099, T0100_0098, T0100_0099]
+    ward_layers:
+      - name: gaya_mc_wards_1
+        boundary_file: gaya_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  bhilai:
+    footprint_tokens: ["3a3"]
+    tiles: [T0085_0084, T0085_0085]
+    ward_layers:
+      - name: bhilai_mc_wards_1
+        boundary_file: bhilai_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  vadodara:
+    footprint_tokens: ["395"]
+    tiles: [T0052_0088, T0052_0089, T0053_0088, T0053_0089]
+    ward_layers:
+      - name: vadodara_mc_wards_1
+        boundary_file: vadodara_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  rajkot:
+    footprint_tokens: ["395"]
+    tiles: [T0042_0088, T0042_0089, T0043_0088, T0043_0089]
+    ward_layers:
+      - name: rajkot_mc_wards_1
+        boundary_file: rajkot_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  shimla:
+    footprint_tokens: ["391"]
+    tiles: [T0068_0124]
+    ward_layers:
+      - name: shimla_extent_boundary_1
+        boundary_file: shimla_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+
+  jamshedpur:
+    footprint_tokens: ["39f"]
+    tiles: [T0104_0090, T0104_0091, T0105_0090, T0105_0091]
+    ward_layers:
+      - name: jamshedpur_mc_wards_1
+        boundary_file: jamshedpur_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  dhanbad:
+    footprint_tokens: ["39f"]
+    tiles: [T0105_0094, T0105_0095, T0106_0094, T0106_0095]
+    ward_layers:
+      - name: dhanbad_mc_wards_1
+        boundary_file: dhanbad_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  kozhikode:
+    footprint_tokens: ["3bb"]
+    tiles: [T0062_0044, T0062_0045, T0063_0044, T0063_0045]
+    ward_layers:
+      - name: kozhikode_mc_wards_1
+        boundary_file: kozhikode_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  thrissur:
+    footprint_tokens: ["3bb"]
+    tiles: [T0064_0041, T0064_0042, T0065_0041, T0065_0042]
+    ward_layers:
+      - name: thrissur_mc_wards_1
+        boundary_file: thrissur_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  jabalpur:
+    footprint_tokens: ["399"]
+    tiles: [T0079_0092, T0079_0093, T0080_0092, T0080_0093]
+    ward_layers:
+      - name: jabalpur_mc_wards_1
+        boundary_file: jabalpur_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  nashik:
+    footprint_tokens: ["3bd"]
+    tiles: [T0054_0079, T0054_0080, T0055_0079, T0055_0080]
+    ward_layers:
+      - name: nashik_mc_wards_1
+        boundary_file: nashik_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  aurangabad:
+    footprint_tokens: ["3bd"]
+    tiles: [T0060_0079, T0061_0079]
+    ward_layers:
+      - name: aurangabad_mc_wards_1
+        boundary_file: aurangabad_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  cuttack:
+    footprint_tokens: ["3a1"]
+    tiles: [T0103_0081, T0103_0082]
+    ward_layers:
+      - name: cuttack_mc_wards_1
+        boundary_file: cuttack_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  amritsar:
+    footprint_tokens: ["391"]
+    tiles: [T0059_0126]
+    ward_layers:
+      - name: amritsar_mc_wards_1
+        boundary_file: amritsar_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  jalandhar:
+    footprint_tokens: ["391"]
+    tiles: [T0062_0125]
+    ward_layers:
+      - name: jalandhar_mc_wards_1
+        boundary_file: jalandhar_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  jodhpur:
+    footprint_tokens: ["395"]
+    tiles: [T0051_0104, T0051_0105, T0052_0104, T0052_0105]
+    ward_layers:
+      - name: jodhpur_mc_wards_2
+        boundary_file: jodhpur_mc_wards_2.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  kota:
+    footprint_tokens: ["397"]
+    tiles: [T0062_0099, T0062_0100, T0062_0101, T0063_0099, T0063_0100, T0063_0101, T0064_0099, T0064_0100, T0064_0101]
+    ward_layers:
+      - name: kota_mc_wards_2
+        boundary_file: kota_mc_wards_2.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  chandigarh:
+    footprint_tokens: ["391"]
+    tiles: [T0066_0122, T0066_0123, T0067_0122, T0067_0123]
+    ward_layers:
+      - name: chandigarh_mc_wards_1
+        boundary_file: chandigarh_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  srinagar:
+    footprint_tokens: ["38f"]
+    tiles: [T0059_0136]
+    ward_layers:
+      - name: srinagar_mc_wards_1
+        boundary_file: srinagar_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  agra:
+    footprint_tokens: ["397"]
+    tiles: [T0071_0108, T0071_0109, T0072_0108, T0072_0109]
+    ward_layers:
+      - name: agra_mc_wards_1
+        boundary_file: agra_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  dehradun:
+    footprint_tokens: ["391"]
+    tiles: [T0071_0120, T0071_0121, T0072_0120, T0072_0121]
+    ward_layers:
+      - name: dehradun_mc_wards_1
+        boundary_file: dehradun_mc_wards_1.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  gurugram:
+    footprint_tokens: ["391"]
+    tiles: [T0067_0113, T0067_0114, T0068_0113, T0068_0114]
+    ward_layers:
+      - name: gurugram_mc_wards_35
+        boundary_file: gurugram_mc_wards_35.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+
+  hubballi:
+    footprint_tokens: ["3bb"]
+    tiles: [T0059_0061, T0059_0062, T0060_0061, T0060_0062]
+    ward_layers:
+      - name: hubballi_mc_wards_82
+        boundary_file: hubballi_mc_wards_82.geojson
+        id_field: ward_no
+        credit: "Ward boundaries: (add source and licence)"
+
+  warangal:
+    footprint_tokens: ["3a3"]
+    tiles: [T0078_0071]
+    ward_layers:
+      - name: warangal_mc_wards_1
+        boundary_file: warangal_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  varanasi:
+    footprint_tokens: ["399"]
+    tiles: [T0091_0100, T0091_0101, T0092_0100, T0092_0101]
+    ward_layers:
+      - name: varanasi_extent_boundary_1
+        boundary_file: varanasi_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  asansol:
+    footprint_tokens: ["39f"]
+    tiles: [T0107_0094, T0107_0095, T0108_0094, T0108_0095]
+    ward_layers:
+      - name: asansol_mc_wards_1
+        boundary_file: asansol_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  siliguri:
+    footprint_tokens: ["39f"]
+    tiles: [T0113_0106, T0113_0107]
+    ward_layers:
+      - name: siliguri_mc_wards_1
+        boundary_file: siliguri_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  rajahmundry:
+    footprint_tokens: ["3a3"]
+    tiles: [T0086_0067, T0086_0068, T0087_0067, T0087_0068]
+    ward_layers:
+      - name: rajahmundry_mc_wards_1
+        boundary_file: rajahmundry_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  itanagar:
+    footprint_tokens: ["375"]
+    tiles: [T0133_0108, T0134_0108]
+    ward_layers:
+      - name: itanagar_mc_wards_1
+        boundary_file: itanagar_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  dibrugarh:
+    footprint_tokens: ["375"]
+    tiles: [T0138_0108, T0138_0109, T0138_0110, T0139_0108, T0139_0109, T0139_0110, T0140_0108, T0140_0109, T0140_0110]
+    ward_layers:
+      - name: dibrugarh_mc_wards_1
+        boundary_file: dibrugarh_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  hajipur:
+    footprint_tokens: ["39f"]
+    tiles: [T0100_0102, T0100_0103, T0101_0102, T0101_0103]
+    ward_layers:
+      - name: hajipur_mc_wards_1
+        boundary_file: hajipur_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  bilaspur:
+    footprint_tokens: ["3a3"]
+    tiles: [T0088_0087, T0088_0088, T0088_0089, T0089_0087, T0089_0088, T0089_0089]
+    ward_layers:
+      - name: bilaspur_mc_wards_1
+        boundary_file: bilaspur_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  panaji:
+    footprint_tokens: ["3bb"]
+    tiles: [T0055_0061, T0055_0062]
+    ward_layers:
+      - name: panaji_mc_wards_1
+        boundary_file: panaji_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  gandhinagar:
+    footprint_tokens: ["395"]
+    tiles: [T0050_0092, T0050_0093, T0051_0092, T0051_0093]
+    ward_layers:
+      - name: gandhinagar_mc_wards_1
+        boundary_file: gandhinagar_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  bhavnagar:
+    footprint_tokens: ["395"]
+    tiles: [T0047_0086, T0047_0087, T0047_0088, T0048_0086, T0048_0087, T0048_0088]
+    ward_layers:
+      - name: bhavnagar_mc_wards_1
+        boundary_file: bhavnagar_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  rohtak:
+    footprint_tokens: ["391"]
+    tiles: [T0065_0114, T0065_0115, T0065_0116, T0066_0114, T0066_0115, T0066_0116, T0067_0114, T0067_0115, T0067_0116]
+    ward_layers:
+      - name: rohtak_mc_wards_1
+        boundary_file: rohtak_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  mandi:
+    footprint_tokens: ["391"]
+    tiles: [T0067_0125, T0067_0126, T0067_0127, T0068_0125, T0068_0126, T0068_0127]
+    ward_layers:
+      - name: mandi_mc_wards_1
+        boundary_file: mandi_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  deoghar:
+    footprint_tokens: ["39f"]
+    tiles: [T0105_0097, T0105_0098, T0106_0097, T0106_0098, T0107_0097, T0107_0098]
+    ward_layers:
+      - name: deoghar_mc_wards_1
+        boundary_file: deoghar_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  udupi:
+    footprint_tokens: ["3bb"]
+    tiles: [T0058_0053, T0059_0053]
+    ward_layers:
+      - name: udupi_mc_wards_1
+        boundary_file: udupi_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  kollam:
+    footprint_tokens: ["3b1"]
+    tiles: [T0066_0035, T0066_0036, T0067_0035, T0067_0036]
+    ward_layers:
+      - name: kollam_mc_wards_1
+        boundary_file: kollam_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  gwalior:
+    footprint_tokens: ["397"]
+    tiles: [T0072_0104, T0072_0105, T0073_0104, T0073_0105]
+    ward_layers:
+      - name: gwalior_mc_wards_1
+        boundary_file: gwalior_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  ujjain:
+    footprint_tokens: ["397"]
+    tiles: [T0062_0091, T0062_0092, T0062_0093, T0063_0091, T0063_0092, T0063_0093, T0064_0091, T0064_0092, T0064_0093]
+    ward_layers:
+      - name: ujjain_mc_wards_1
+        boundary_file: ujjain_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  ratnagiri:
+    footprint_tokens: ["3bd", "3bf"]
+    tiles: [T0052_0066, T0052_0067, T0052_0068, T0052_0069, T0053_0066, T0053_0067, T0053_0068, T0053_0069, T0054_0066, T0054_0067, T0054_0068, T0054_0069]
+    ward_layers:
+      - name: ratnagiri_mc_wards_1
+        boundary_file: ratnagiri_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  imphal:
+    footprint_tokens: ["375"]
+    tiles: [T0135_0098, T0135_0099]
+    ward_layers:
+      - name: imphal_mc_wards_1
+        boundary_file: imphal_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  dimapur:
+    footprint_tokens: ["375"]
+    tiles: [T0134_0103, T0135_0103]
+    ward_layers:
+      - name: dimapur_mc_wards_1
+        boundary_file: dimapur_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  rourkela:
+    footprint_tokens: ["3a3"]
+    tiles: [T0099_0088, T0099_0089]
+    ward_layers:
+      - name: rourkela_mc_wards_1
+        boundary_file: rourkela_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  udaipur:
+    footprint_tokens: ["391", "397"]
+    tiles: [T0061_0110, T0061_0111, T0062_0110, T0062_0111]
+    ward_layers:
+      - name: udaipur_mc_wards_1
+        boundary_file: udaipur_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  gangtok:
+    footprint_tokens: ["39f"]
+    tiles: [T0113_0108, T0113_0109, T0114_0108, T0114_0109, T0115_0108, T0115_0109]
+    ward_layers:
+      - name: gangtok_mc_wards_1
+        boundary_file: gangtok_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  nizamabad:
+    footprint_tokens: ["3bd"]
+    tiles: [T0071_0074, T0071_0075, T0072_0074, T0072_0075]
+    ward_layers:
+      - name: nizamabad_mc_wards_1
+        boundary_file: nizamabad_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  port_blair:
+    footprint_tokens: ["309"]
+    tiles: [T0130_0044, T0130_0045, T0130_0046, T0131_0044, T0131_0045, T0131_0046]
+    ward_layers:
+      - name: port_blair_mc_wards_1
+        boundary_file: port_blair_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  etawah:
+    footprint_tokens: ["397"]
+    tiles: [T0075_0106, T0075_0107, T0075_0108, T0076_0106, T0076_0107, T0076_0108]
+    ward_layers:
+      - name: etawah_mc_wards_1
+        boundary_file: etawah_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  kalyani:
+    footprint_tokens: ["39f"]
+    tiles: [T0113_0091, T0113_0092, T0114_0091, T0114_0092]
+    ward_layers:
+      - name: kalyani_mc_wards_1
+        boundary_file: kalyani_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  shillong:
+    footprint_tokens: ["375"]
+    tiles: [T0127_0102]
+    ward_layers:
+      - name: shillong_mc_wards_1
+        boundary_file: shillong_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  aizawl:
+    footprint_tokens: ["375"]
+    tiles: [T0130_0094, T0130_0095, T0131_0094, T0131_0095]
+    ward_layers:
+      - name: aizawl_mc_wards_1
+        boundary_file: aizawl_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  agartala:
+    footprint_tokens: ["375"]
+    tiles: [T0124_0095, T0125_0095]
+    ward_layers:
+      - name: agartala_mc_wards_1
+        boundary_file: agartala_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  bathinda:
+    footprint_tokens: ["391"]
+    tiles: [T0059_0120, T0059_0121, T0060_0120, T0060_0121]
+    ward_layers:
+      - name: bathinda_mc_wards_1
+        boundary_file: bathinda_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  bikaner:
+    footprint_tokens: ["393"]
+    tiles: [T0052_0111, T0052_0112, T0053_0111, T0053_0112]
+    ward_layers:
+      - name: bikaner_mc_wards_1
+        boundary_file: bikaner_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  mathura:
+    footprint_tokens: ["397"]
+    tiles: [T0070_0109, T0070_0110]
+    ward_layers:
+      - name: mathura_mc_wards_1
+        boundary_file: mathura_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  roorkee:
+    footprint_tokens: ["391"]
+    tiles: [T0071_0119]
+    ward_layers:
+      - name: roorkee_mc_wards_1
+        boundary_file: roorkee_mc_wards_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Ward boundaries: (add source and licence)"
+
+  tawang:
+    footprint_tokens: ["375"]
+    tiles: [T0127_0110]
+    ward_layers:
+      - name: tawang_extent_boundary_1
+        boundary_file: tawang_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  jorhat:
+    footprint_tokens: ["375"]
+    tiles: [T0136_0106, T0136_0107, T0137_0106, T0137_0107]
+    ward_layers:
+      - name: jorhat_extent_boundary_1
+        boundary_file: jorhat_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  buxar:
+    footprint_tokens: ["399"]
+    tiles: [T0095_0102, T0096_0102]
+    ward_layers:
+      - name: buxar_extent_boundary_1
+        boundary_file: buxar_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  dantewada:
+    footprint_tokens: ["3a3"]
+    tiles: [T0085_0075]
+    ward_layers:
+      - name: dantewada_extent_boundary_1
+        boundary_file: dantewada_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  dwarka:
+    footprint_tokens: ["395"]
+    tiles: [T0035_0088, T0035_0089]
+    ward_layers:
+      - name: dwarka_ulb_boundary_1
+        boundary_file: dwarka_ulb_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Boundaries: (c) OpenStreetMap contributors (ODbL)"
+
+  pehowa:
+    footprint_tokens: ["391"]
+    tiles: [T0066_0119, T0066_0120]
+    ward_layers:
+      - name: pehowa_extent_boundary_1
+        boundary_file: pehowa_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  dalhousie:
+    footprint_tokens: ["391"]
+    tiles: [T0063_0130]
+    ward_layers:
+      - name: dalhousie_extent_boundary_1
+        boundary_file: dalhousie_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  gumla:
+    footprint_tokens: ["399"]
+    tiles: [T0098_0092]
+    ward_layers:
+      - name: gumla_extent_boundary_1
+        boundary_file: gumla_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  datia:
+    footprint_tokens: ["397"]
+    tiles: [T0073_0102]
+    ward_layers:
+      - name: datia_extent_boundary_1
+        boundary_file: datia_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  ukhrul:
+    footprint_tokens: ["375"]
+    tiles: [T0137_0100]
+    ward_layers:
+      - name: ukhrul_extent_boundary_1
+        boundary_file: ukhrul_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  champhai:
+    footprint_tokens: ["375"]
+    tiles: [T0133_0093, T0133_0094]
+    ward_layers:
+      - name: champhai_extent_boundary_1
+        boundary_file: champhai_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  mokokchung:
+    footprint_tokens: ["375"]
+    tiles: [T0137_0105, T0138_0105]
+    ward_layers:
+      - name: mokokchung_extent_boundary_1
+        boundary_file: mokokchung_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  konark:
+    footprint_tokens: ["3a1"]
+    tiles: [T0104_0079]
+    ward_layers:
+      - name: konark_extent_boundary_1
+        boundary_file: konark_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  kapurthala:
+    footprint_tokens: ["391"]
+    tiles: [T0061_0125]
+    ward_layers:
+      - name: kapurthala_extent_boundary_1
+        boundary_file: kapurthala_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  banswara:
+    footprint_tokens: ["397"]
+    tiles: [T0057_0094]
+    ward_layers:
+      - name: banswara_extent_boundary_1
+        boundary_file: banswara_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  namchi:
+    footprint_tokens: ["39f"]
+    tiles: [T0113_0108]
+    ward_layers:
+      - name: namchi_extent_boundary_1
+        boundary_file: namchi_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  udaipur_tripura:
+    footprint_tokens: ["375"]
+    tiles: [T0125_0093, T0125_0094, T0126_0093, T0126_0094]
+    ward_layers:
+      - name: udaipur_tripura_extent_boundary_1
+        boundary_file: udaipur_tripura_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  pahalgam:
+    footprint_tokens: ["38f"]
+    tiles: [T0061_0136]
+    ward_layers:
+      - name: pahalgam_extent_boundary_1
+        boundary_file: pahalgam_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  kasganj:
+    footprint_tokens: ["397"]
+    tiles: [T0074_0111]
+    ward_layers:
+      - name: kasganj_extent_boundary_1
+        boundary_file: kasganj_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  almora:
+    footprint_tokens: ["39b"]
+    tiles: [T0078_0118]
+    ward_layers:
+      - name: almora_extent_boundary_1
+        boundary_file: almora_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  chilakaluripet:
+    footprint_tokens: ["3a5"]
+    tiles: [T0080_0064]
+    ward_layers:
+      - name: chilakaluripet_extent_boundary_1
+        boundary_file: chilakaluripet_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  gokarna:
+    footprint_tokens: ["3bb"]
+    tiles: [T0057_0058]
+    ward_layers:
+      - name: gokarna_extent_boundary_1
+        boundary_file: gokarna_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  munnar:
+    footprint_tokens: ["3b1"]
+    tiles: [T0068_0040]
+    ward_layers:
+      - name: munnar_extent_boundary_1
+        boundary_file: munnar_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  matheran:
+    footprint_tokens: ["3bf"]
+    tiles: [T0053_0075, T0053_0076]
+    ward_layers:
+      - name: matheran_extent_boundary_1
+        boundary_file: matheran_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  bhongir:
+    footprint_tokens: ["3bd"]
+    tiles: [T0075_0069, T0075_0070]
+    ward_layers:
+      - name: bhongir_extent_boundary_1
+        boundary_file: bhongir_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  leh:
+    footprint_tokens: ["38f"]
+    tiles: [T0070_0136]
+    ward_layers:
+      - name: leh_extent_boundary_1
+        boundary_file: leh_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  margao:
+    footprint_tokens: ["3bb"]
+    tiles: [T0055_0060, T0055_0061, T0056_0060, T0056_0061]
+    ward_layers:
+      - name: margao_extent_boundary_1
+        boundary_file: margao_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  cherrapunji:
+    footprint_tokens: ["375"]
+    tiles: [T0126_0100, T0126_0101, T0127_0100, T0127_0101]
+    ward_layers:
+      - name: cherrapunji_extent_boundary_1
+        boundary_file: cherrapunji_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"
+
+  bhadreswar:
+    footprint_tokens: ["39f"]
+    tiles: [T0113_0091]
+    ward_layers:
+      - name: bhadreswar_extent_boundary_1
+        boundary_file: bhadreswar_extent_boundary_1.geojson
+        id_field: ward_no
+        name_field: ward_name
+        credit: "Approximate built-up extent from Google Open Buildings (CC BY 4.0 / ODbL); place point from OpenStreetMap (ODbL)"

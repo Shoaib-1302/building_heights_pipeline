@@ -1,0 +1,33 @@
+{
+  "version": "v0.3",
+  "task": "BHD-5.3",
+  "calibration_source": "C:\\obh\\work\\outputs\\bhd_5_2\\baseline_v0.2\\calibration\\joined_evaluation_rows.csv",
+  "sanitization": {
+    "ref_height_min_m": 2.0,
+    "ref_height_max_m": 400.0,
+    "raw_rows": 2983,
+    "dropped_ref_lt_2m": 371,
+    "dropped_ref_gt_400m": 2,
+    "missing_est_rows": 341,
+    "clean_evaluated_rows": 2418,
+    "holdout_val_rows": 492
+  },
+  "simple_corrections": {
+    "meters_per_floor_reference_median": 3.2,
+    "basis_median_bias_offsets_m": {
+      "osm_height": 3.3,
+      "osm_levels": -0.3,
+      "reference": 1.1
+    },
+    "applied_basis_subtractions_m": {
+      "osm_height": 3.3,
+      "osm_levels": 0.0,
+      "reference": 0.0
+    },
+    "hilly_terrain_city_offset_m": {
+      "shimla": 2.7
+    },
+    "small_building_rule": "Exclude sub-2m reference artifacts from calibration; retain est_height_m without aggressive shrinkage that degrades within-3m share"
+  },
+  "step_4_stopping_rationale": "Stopped simple post-hoc height adjustments after targeted basis/Shimla bias removal: hold-out bias improved to +0.242 m (within [-1.0, +1.0] m) and within-3m share reached 36.59%, while clean uncalibrated median |error| is already 4.80 m (75th pct 9.60 m), placing an empirical ceiling on simple scalar rescaling for MAE <= 3.0 m and within-3m >= 75% without upstream footprint/raster sampling refinements."
+}

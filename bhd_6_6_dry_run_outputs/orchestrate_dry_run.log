@@ -1,0 +1,33 @@
+2026-12-15 11:55:16 [INFO] === BHD-6.3 Orchestrator Started | cities=['Mumbai', 'Mumbai', 'Jaipur', 'Kodaikanal', 'Madurai', 'Erode', 'Shimla'] | calibration=v0.3 | workers=4 ===
+2026-12-15 11:55:16 [INFO] [Mumbai] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:16 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:17 [INFO] [Mumbai] Loading C:\obh\work\outputs\buildings_mumbai_bmc_wards_227.parquet and applying calibration v0.3...
+2026-12-15 11:55:19 [INFO] [Mumbai] Wrote 522,055 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\mumbai_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:19 [INFO] [Mumbai] DONE (522,055 buildings).
+2026-12-15 11:55:19 [INFO] [Mumbai] Already marked DONE in checkpoint (bhd_6_6_dry_run_outputs\exports\mumbai_buildings_calibrated_v0.3.parquet) — skipping.
+2026-12-15 11:55:19 [INFO] [Jaipur] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:19 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:21 [INFO] [Jaipur] Loading C:\obh\work\outputs\buildings_jaipur_jmc_wards_77.parquet and applying calibration v0.3...
+2026-12-15 11:55:23 [INFO] [Jaipur] Wrote 730,102 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\jaipur_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:23 [INFO] [Jaipur] DONE (730,102 buildings).
+2026-12-15 11:55:23 [INFO] [Kodaikanal] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:23 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:25 [INFO] [Kodaikanal] Loading C:\obh\work\outputs\buildings_kodaikanal_ulb_boundary_1.parquet and applying calibration v0.3...
+2026-12-15 11:55:25 [INFO] [Kodaikanal] Wrote 14,643 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\kodaikanal_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:25 [INFO] [Kodaikanal] DONE (14,643 buildings).
+2026-12-15 11:55:25 [INFO] [Madurai] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:25 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:26 [INFO] [Madurai] Loading C:\obh\work\outputs\buildings_madurai_mcorp_wards_100.parquet and applying calibration v0.3...
+2026-12-15 11:55:27 [INFO] [Madurai] Wrote 231,511 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\madurai_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:27 [INFO] [Madurai] DONE (231,511 buildings).
+2026-12-15 11:55:27 [INFO] [Erode] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:27 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:29 [INFO] [Erode] Loading C:\obh\work\outputs\buildings_erode_taluk_boundary_1.parquet and applying calibration v0.3...
+2026-12-15 11:55:30 [INFO] [Erode] Wrote 186,577 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\erode_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:30 [INFO] [Erode] DONE (186,577 buildings).
+2026-12-15 11:55:30 [INFO] [Shimla] Starting / resuming pipeline (completed_steps=[])
+2026-12-15 11:55:30 [INFO] Running command (attempt 1/3): C:\Users\shoai\anaconda3\envs\obh\python.exe -m obh -c config_run.yaml rasters-scan
+2026-12-15 11:55:31 [INFO] [Shimla] Loading C:\obh\work\outputs\buildings_shimla_extent_boundary_1.parquet and applying calibration v0.3...
+2026-12-15 11:55:31 [INFO] [Shimla] Wrote 15,512 calibrated buildings -> bhd_6_6_dry_run_outputs\exports\shimla_buildings_calibrated_v0.3.parquet
+2026-12-15 11:55:31 [INFO] [Shimla] DONE (15,512 buildings).
+2026-12-15 11:55:31 [INFO] === BHD-6.3 Orchestrator Finished Successfully ===
