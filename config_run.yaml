@@ -1,0 +1,510 @@
+work_dir: C:/obh/work
+raw_csv_dir: C:/obh/raw
+ingest:
+  min_confidence: 0.7
+  bbox:
+  - 68.0
+  - 6.0
+  - 97.5
+  - 37.5
+  country_boundary: C:/obh/boundaries/india_boundary.geojson
+  csv_block_mb: 64
+grid:
+  tile_deg: 0.25
+  buffer_deg: 0.002
+earth_engine:
+  project: turnkey-cove-477804-h1
+  collection: GOOGLE/Research/open-buildings-temporal/v1
+  height_band: building_height
+  presence_band: building_presence
+  year: 2023
+  presence_threshold: 0.5
+  export_scale_m: 4
+  mode: direct
+  drive_folder: obh_height_rasters
+  max_running_tasks: 250
+  direct_subtiles: 4
+raster_dir: C:/obh/work/rasters
+heights:
+  floor_height_m: 3.5
+  roof_allowance_m: 0.0
+  max_plausible_height_m: 350
+  keep_geometry: true
+  workers: 3
+aggregate:
+  h3_resolutions:
+  - 7
+  - 8
+  min_buildings_per_cell: 5
+  boundaries:
+  - name: hyderabad_ghmc_wards
+    path: C:/obh/boundaries/ghmc_wards.kml
+    id_field: ward
+    name_field: ward
+    extra_fields:
+    - CIRCLE
+    - ZONE
+  - name: mumbai_bmc_wards_227
+    path: C:/obh/boundaries/mumbai_bmc_wards_227.geojson
+    id_field: prabhag_no
+    name_field: admin_ward
+  - name: mumbai_bmc_wards_24
+    path: C:/obh/boundaries/mumbai_bmc_wards_24.geojson
+    id_field: admin_ward
+  - name: ahmedabad_amc_wards_48
+    path: C:/obh/boundaries/ahmedabad_amc_wards_48.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: jaipur_jmc_wards_77
+    path: C:/obh/boundaries/jaipur_jmc_wards_77_datameet.geojson
+    id_field: ward_no
+    name_field: zone_name
+  - name: bengaluru_bbmp_wards_243
+    path: C:/obh/boundaries/bengaluru_bbmp_wards_243.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: faridabad_mcf_wards_40
+    path: C:/obh/boundaries/faridabad_mcf_wards_40.geojson
+    id_field: ward_no
+  - name: kochi_kmc_wards_71
+    path: C:/obh/boundaries/kochi_kmc_wards_71.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: visakhapatnam_adm3_areas_43
+    path: C:/obh/boundaries/visakhapatnam_adm3_areas_43.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: guwahati_gmc_wards_60
+    path: C:/obh/boundaries/guwahati_gmc_wards_60.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: patna_adm3_areas_23
+    path: C:/obh/boundaries/patna_adm3_areas_23.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: raipur_adm3_areas_4
+    path: C:/obh/boundaries/raipur_adm3_areas_4.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: surat_adm3_areas_14
+    path: C:/obh/boundaries/surat_adm3_areas_14.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: ranchi_adm3_areas_18
+    path: C:/obh/boundaries/ranchi_adm3_areas_18.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: thiruvananthapuram_adm3_areas_6
+    path: C:/obh/boundaries/thiruvananthapuram_adm3_areas_6.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: indore_adm3_areas_10
+    path: C:/obh/boundaries/indore_imc_wards_10.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bhopal_adm3_areas_3
+    path: C:/obh/boundaries/bhopal_bmc_wards_3.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: pune_adm3_areas_14
+    path: C:/obh/boundaries/pune_pmc_wards_14.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: nagpur_adm3_areas_14
+    path: C:/obh/boundaries/nagpur_nmc_wards_14.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bhubaneswar_adm3_areas_22
+    path: C:/obh/boundaries/bhubaneswar_bmc_wards_22.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: ludhiana_adm3_areas_7
+    path: C:/obh/boundaries/ludhiana_adm3_areas_7.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: chennai_adm3_areas_1
+    path: C:/obh/boundaries/chennai_adm3_areas_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: delhi_adm3_areas_33
+    path: C:/obh/boundaries/delhi_adm3_areas_33.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: lucknow_adm3_areas_5
+    path: C:/obh/boundaries/lucknow_adm3_areas_5.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kanpur_adm3_areas_4
+    path: C:/obh/boundaries/kanpur_adm3_areas_4.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kolkata_adm3_areas_1
+    path: C:/obh/boundaries/kolkata_adm3_areas_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: coimbatore_ulb_boundary_1
+    path: C:/obh/boundaries/coimbatore_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kodaikanal_ulb_boundary_1
+    path: C:/obh/boundaries/kodaikanal_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: salem_ulb_boundary_1
+    path: C:/obh/boundaries/salem_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: madurai_mcorp_wards_100
+    path: C:/obh/boundaries/madurai_mcorp_wards_100.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: erode_taluk_boundary_1
+    path: C:/obh/boundaries/erode_taluk_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: vijayawada_ulb_boundary_1
+    path: C:/obh/boundaries/vijayawada_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: guntur_ulb_boundary_1
+    path: C:/obh/boundaries/guntur_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: silchar_ulb_boundary_1
+    path: C:/obh/boundaries/silchar_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: mysuru_ulb_boundary_1
+    path: C:/obh/boundaries/mysuru_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gaya_mc_wards_1
+    path: C:/obh/boundaries/gaya_mc_wards_1.geojson
+    id_field: ward_no
+  - name: bhilai_mc_wards_1
+    path: C:/obh/boundaries/bhilai_mc_wards_1.geojson
+    id_field: ward_no
+  - name: vadodara_mc_wards_1
+    path: C:/obh/boundaries/vadodara_mc_wards_1.geojson
+    id_field: ward_no
+  - name: rajkot_mc_wards_1
+    path: C:/obh/boundaries/rajkot_mc_wards_1.geojson
+    id_field: ward_no
+  - name: shimla_extent_boundary_1
+    path: C:/obh/boundaries/shimla_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: jamshedpur_mc_wards_1
+    path: C:/obh/boundaries/jamshedpur_mc_wards_1.geojson
+    id_field: ward_no
+  - name: dhanbad_mc_wards_1
+    path: C:/obh/boundaries/dhanbad_mc_wards_1.geojson
+    id_field: ward_no
+  - name: kozhikode_mc_wards_1
+    path: C:/obh/boundaries/kozhikode_mc_wards_1.geojson
+    id_field: ward_no
+  - name: thrissur_mc_wards_1
+    path: C:/obh/boundaries/thrissur_mc_wards_1.geojson
+    id_field: ward_no
+  - name: jabalpur_mc_wards_1
+    path: C:/obh/boundaries/jabalpur_mc_wards_1.geojson
+    id_field: ward_no
+  - name: nashik_mc_wards_1
+    path: C:/obh/boundaries/nashik_mc_wards_1.geojson
+    id_field: ward_no
+  - name: aurangabad_mc_wards_1
+    path: C:/obh/boundaries/aurangabad_mc_wards_1.geojson
+    id_field: ward_no
+  - name: cuttack_mc_wards_1
+    path: C:/obh/boundaries/cuttack_mc_wards_1.geojson
+    id_field: ward_no
+  - name: amritsar_mc_wards_1
+    path: C:/obh/boundaries/amritsar_mc_wards_1.geojson
+    id_field: ward_no
+  - name: jalandhar_mc_wards_1
+    path: C:/obh/boundaries/jalandhar_mc_wards_1.geojson
+    id_field: ward_no
+  - name: jodhpur_mc_wards_2
+    path: C:/obh/boundaries/jodhpur_mc_wards_2.geojson
+    id_field: ward_no
+  - name: kota_mc_wards_2
+    path: C:/obh/boundaries/kota_mc_wards_2.geojson
+    id_field: ward_no
+  - name: chandigarh_mc_wards_1
+    path: C:/obh/boundaries/chandigarh_mc_wards_1.geojson
+    id_field: ward_no
+  - name: srinagar_mc_wards_1
+    path: C:/obh/boundaries/srinagar_mc_wards_1.geojson
+    id_field: ward_no
+  - name: agra_mc_wards_1
+    path: C:/obh/boundaries/agra_mc_wards_1.geojson
+    id_field: ward_no
+  - name: dehradun_mc_wards_1
+    path: C:/obh/boundaries/dehradun_mc_wards_1.geojson
+    id_field: ward_no
+  - name: gurugram_mc_wards_35
+    path: C:/obh/boundaries/gurugram_mc_wards_35.geojson
+    id_field: ward_no
+  - name: hubballi_mc_wards_82
+    path: C:/obh/boundaries/hubballi_mc_wards_82.geojson
+    id_field: ward_no
+  - name: warangal_mc_wards_1
+    path: C:/obh/boundaries/warangal_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: varanasi_extent_boundary_1
+    path: C:/obh/boundaries/varanasi_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: asansol_mc_wards_1
+    path: C:/obh/boundaries/asansol_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: siliguri_mc_wards_1
+    path: C:/obh/boundaries/siliguri_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: rajahmundry_mc_wards_1
+    path: C:/obh/boundaries/rajahmundry_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: itanagar_mc_wards_1
+    path: C:/obh/boundaries/itanagar_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: dibrugarh_mc_wards_1
+    path: C:/obh/boundaries/dibrugarh_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: hajipur_mc_wards_1
+    path: C:/obh/boundaries/hajipur_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bilaspur_mc_wards_1
+    path: C:/obh/boundaries/bilaspur_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: panaji_mc_wards_1
+    path: C:/obh/boundaries/panaji_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gandhinagar_mc_wards_1
+    path: C:/obh/boundaries/gandhinagar_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bhavnagar_mc_wards_1
+    path: C:/obh/boundaries/bhavnagar_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: rohtak_mc_wards_1
+    path: C:/obh/boundaries/rohtak_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: mandi_mc_wards_1
+    path: C:/obh/boundaries/mandi_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: deoghar_mc_wards_1
+    path: C:/obh/boundaries/deoghar_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: udupi_mc_wards_1
+    path: C:/obh/boundaries/udupi_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kollam_mc_wards_1
+    path: C:/obh/boundaries/kollam_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gwalior_mc_wards_1
+    path: C:/obh/boundaries/gwalior_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: ujjain_mc_wards_1
+    path: C:/obh/boundaries/ujjain_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: ratnagiri_mc_wards_1
+    path: C:/obh/boundaries/ratnagiri_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: imphal_mc_wards_1
+    path: C:/obh/boundaries/imphal_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: dimapur_mc_wards_1
+    path: C:/obh/boundaries/dimapur_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: rourkela_mc_wards_1
+    path: C:/obh/boundaries/rourkela_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: udaipur_mc_wards_1
+    path: C:/obh/boundaries/udaipur_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gangtok_mc_wards_1
+    path: C:/obh/boundaries/gangtok_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: nizamabad_mc_wards_1
+    path: C:/obh/boundaries/nizamabad_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: port_blair_mc_wards_1
+    path: C:/obh/boundaries/port_blair_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: etawah_mc_wards_1
+    path: C:/obh/boundaries/etawah_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kalyani_mc_wards_1
+    path: C:/obh/boundaries/kalyani_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: shillong_mc_wards_1
+    path: C:/obh/boundaries/shillong_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: aizawl_mc_wards_1
+    path: C:/obh/boundaries/aizawl_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: agartala_mc_wards_1
+    path: C:/obh/boundaries/agartala_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bathinda_mc_wards_1
+    path: C:/obh/boundaries/bathinda_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bikaner_mc_wards_1
+    path: C:/obh/boundaries/bikaner_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: mathura_mc_wards_1
+    path: C:/obh/boundaries/mathura_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: roorkee_mc_wards_1
+    path: C:/obh/boundaries/roorkee_mc_wards_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: tawang_extent_boundary_1
+    path: C:/obh/boundaries/tawang_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: jorhat_extent_boundary_1
+    path: C:/obh/boundaries/jorhat_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: buxar_extent_boundary_1
+    path: C:/obh/boundaries/buxar_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: dantewada_extent_boundary_1
+    path: C:/obh/boundaries/dantewada_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: dwarka_ulb_boundary_1
+    path: C:/obh/boundaries/dwarka_ulb_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: pehowa_extent_boundary_1
+    path: C:/obh/boundaries/pehowa_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: dalhousie_extent_boundary_1
+    path: C:/obh/boundaries/dalhousie_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gumla_extent_boundary_1
+    path: C:/obh/boundaries/gumla_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: datia_extent_boundary_1
+    path: C:/obh/boundaries/datia_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: ukhrul_extent_boundary_1
+    path: C:/obh/boundaries/ukhrul_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: champhai_extent_boundary_1
+    path: C:/obh/boundaries/champhai_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: mokokchung_extent_boundary_1
+    path: C:/obh/boundaries/mokokchung_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: konark_extent_boundary_1
+    path: C:/obh/boundaries/konark_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kapurthala_extent_boundary_1
+    path: C:/obh/boundaries/kapurthala_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: banswara_extent_boundary_1
+    path: C:/obh/boundaries/banswara_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: namchi_extent_boundary_1
+    path: C:/obh/boundaries/namchi_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: udaipur_tripura_extent_boundary_1
+    path: C:/obh/boundaries/udaipur_tripura_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: pahalgam_extent_boundary_1
+    path: C:/obh/boundaries/pahalgam_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: kasganj_extent_boundary_1
+    path: C:/obh/boundaries/kasganj_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: almora_extent_boundary_1
+    path: C:/obh/boundaries/almora_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: chilakaluripet_extent_boundary_1
+    path: C:/obh/boundaries/chilakaluripet_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: gokarna_extent_boundary_1
+    path: C:/obh/boundaries/gokarna_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: munnar_extent_boundary_1
+    path: C:/obh/boundaries/munnar_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: matheran_extent_boundary_1
+    path: C:/obh/boundaries/matheran_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bhongir_extent_boundary_1
+    path: C:/obh/boundaries/bhongir_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: leh_extent_boundary_1
+    path: C:/obh/boundaries/leh_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: margao_extent_boundary_1
+    path: C:/obh/boundaries/margao_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: cherrapunji_extent_boundary_1
+    path: C:/obh/boundaries/cherrapunji_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name
+  - name: bhadreswar_extent_boundary_1
+    path: C:/obh/boundaries/bhadreswar_extent_boundary_1.geojson
+    id_field: ward_no
+    name_field: ward_name

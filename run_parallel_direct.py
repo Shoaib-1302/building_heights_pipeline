@@ -39,7 +39,9 @@ def worker(n, q, cmd, done_file, retries, results):
         for attempt in range(1, retries + 2):
             log.write(f"\n=== {time.strftime('%H:%M:%S')} chunk {chunk[0]}..{chunk[-1]} ({len(chunk)} tiles) attempt {attempt}\n")
             log.flush()
-            rc = subprocess.run(cmd + chunk, stdout=log, stderr=subprocess.STDOUT).returncode
+            import shlex
+            c_list = shlex.split(cmd[0], posix=False) if len(cmd) == 1 else cmd
+            rc = subprocess.run(c_list + chunk, stdout=log, stderr=subprocess.STDOUT).returncode
             if rc == 0:
                 ok = True
                 break

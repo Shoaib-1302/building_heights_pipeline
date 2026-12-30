@@ -82,6 +82,21 @@ def height_image(ee, cfg: Config, col=None):
              .rename("height_dm"))
 
 
+def first_year_image(ee, cfg: Config, start_year: int = 2016, end_year: int = 2023):
+    """Single-band uint16 GeoTIFF: earliest year (2016-2023) where building_presence >= threshold.
+    0 = never detected above threshold."""
+    e = cfg["earth_engine"]
+    col = ee.ImageCollection(e["collection"]).select(e["presence_band"])
+    thr = float(e["presence_threshold"])
+    yearly = []
+    for y in range(start_year, end_year + 1):
+        img = col.filterDate(f"{y}-01-01", f"{y + 1}-01-01").mosaic()
+        yr_img = ee.Image.constant(y).toUint16().where(img.lt(thr), 9999)
+        yearly.append(yr_img.rename("first_year"))
+    min_yr = ee.ImageCollection(yearly).min()
+    return min_yr.where(min_yr.eq(9999), 0).toUint16().rename("first_year")
+
+
 # --------------------------------------------------------------------------
 # Smoke test
 # --------------------------------------------------------------------------

@@ -137,6 +137,19 @@ def extract_tile(tid: str, raw_cfg: dict) -> dict:
     source[np.isnan(st["med_dm"]) & (source == "polygon")] = "polygon_no_height"
     source[np.isnan(st["med_dm"]) & (source == "centroid")] = "centroid_no_height"
 
+    # second pass: buildings still without a height get the pixels their outline touches
+    miss = np.isnan(st["med_dm"])
+    if miss.any():
+        shapes2 = ((g, i + 1) for i, g in enumerate(geoms) if ok[i])
+        lab2 = rasterio.features.rasterize(shapes2, out_shape=arr.shape, transform=transform,
+                                           fill=0, all_touched=True, dtype="int32")
+        st2 = per_building_stats(lab2, arr, n)
+        del lab2
+        fill = miss & ~np.isnan(st2["med_dm"])
+        for k in ("med_dm", "max_dm", "mean_dm"):
+            st[k][fill] = st2[k][fill]
+        source[fill] = "polygon_touched"
+
     h = st["med_dm"] / 10.0
     with np.errstate(invalid="ignore"):
         floors = np.where(np.isnan(h), np.nan,
